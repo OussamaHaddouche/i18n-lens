@@ -1,0 +1,30 @@
+{
+	"name": "i18n-lens",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"bin": {
+		"i18n-lens": "./bin/i18n-lens.mjs"
+	},
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"test": "vitest",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@i18n-lens/adapter-formatjs": "workspace:*",
+		"@i18n-lens/core": "workspace:*",
+		"@i18n-lens/reporter": "workspace:*",
+		"commander": "^14.0.2",
+		"fast-glob": "^3.3.3",
+		"jiti": "^2.6.1",
+		"semver": "^7.7.3"
+	},
+	"devDependencies": {
+		"@types/node": "^24.10.1",
+		"@types/semver": "^7.7.1",
+		"vitest": "^5.1.1"
+	}
+}

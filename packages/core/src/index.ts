@@ -1,5 +1,5 @@
 export type { AnalyzeInput } from "./analyze";
-export { analyze } from "./analyze";
+export { analyze, resolveCatalogFile } from "./analyze";
 export {
 	defaultAdapter,
 	defaultConfig,

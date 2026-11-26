@@ -1,0 +1,11 @@
+{
+	"name": "example-react-formatjs",
+	"private": true,
+	"version": "0.0.0",
+	"scripts": {
+		"analyze": "i18n-lens analyze"
+	},
+	"devDependencies": {
+		"i18n-lens": "workspace:*"
+	}
+}

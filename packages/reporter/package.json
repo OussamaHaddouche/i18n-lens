@@ -1,0 +1,19 @@
+{
+	"name": "@i18n-lens/reporter",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"test": "vitest",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@i18n-lens/core": "workspace:*"
+	},
+	"devDependencies": {
+		"vitest": "^5.1.1"
+	}
+}

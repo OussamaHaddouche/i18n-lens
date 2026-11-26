@@ -1,5 +1,5 @@
 {
-	"name": "i18n-lens",
+	"name": "i18n-lens-monorepo",
 	"version": "1.0.0",
 	"private": true,
 	"scripts": {
@@ -8,7 +8,9 @@
 		"typecheck": "pnpm -r typecheck",
 		"test:core": "pnpm --filter @i18n-lens/core test",
 		"test:parser": "pnpm --filter @i18n-lens/parser test",
-		"test:adapter-formatjs": "pnpm --filter @i18n-lens/adapter-formatjs test"
+		"test:adapter-formatjs": "pnpm --filter @i18n-lens/adapter-formatjs test",
+		"test:reporter": "pnpm --filter @i18n-lens/reporter test",
+		"test:cli": "pnpm --filter i18n-lens test"
 	},
 	"keywords": [],
 	"author": "",

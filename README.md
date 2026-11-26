@@ -16,7 +16,7 @@ Those usually show up in review or in production. i18n-lens is meant to catch th
 
 ## Features
 
-`@i18n-lens/core` analyzes catalogs and a source extract. `@i18n-lens/parser` + `@i18n-lens/adapter-formatjs` can build that extract today. CLI and reporters are still planned.
+`npx i18n-lens analyze` loads config, extracts FormatJS message ids / hardcoded JSX text, diffs catalogs, and prints a terminal report. JSON reporting is still planned.
 
 ### Source analysis (React / TSX)
 
@@ -33,10 +33,10 @@ Those usually show up in review or in production. i18n-lens is meant to catch th
 
 ### Reporting
 
-- [ ] Terminal output
+- [x] Terminal output
 - [ ] JSON report
 - [x] Rule severity in config (`warning` / `error`)
-- [ ] Non-zero exit code when errors are found
+- [x] Non-zero exit code when errors are found
 
 Out of scope for now: coverage percentages, HTML reports, autofix, other i18n libraries, visual/RTL checks.
 
@@ -94,9 +94,7 @@ i18n-lens/
 └── pnpm-workspace.yaml
 ```
 
-## Planned usage
-
-Shape of the API we are aiming for (not implemented yet):
+## Usage
 
 ### Install
 
@@ -164,7 +162,7 @@ Finished with 2 error(s), 1 warning(s).
 | 0.1     | Monorepo, shared types, Zod config, defaults merged with user config              | Done    |
 | 0.1     | Core analyzer: catalog missing / unused / missing-source-key + hardcoded findings | Done    |
 | 0.1     | Parser + FormatJS SourceAdapter (message ids + basic hardcoded JSX text)          | Done    |
-| 0.1     | Terminal reporter + exit codes                                                    | Planned |
+| 0.1     | Terminal reporter + exit codes                                                    | Done    |
 | 0.2     | JSON reporter, richer hardcoded-attribute checks                                  | Planned |
 | 0.3     | CI examples, tighter DX (better errors, config docs)                              | Planned |
 
@@ -185,7 +183,7 @@ Each source adapter declares which library versions it supports (`SourceAdapter.
 
 ## Contributing
 
-Early days. Issues and ideas are welcome, especially once 0.1 exists and you can run it on a real project.
+Early days. Try `examples/react-formatjs` with `pnpm --filter example-react-formatjs analyze`. Issues and ideas are welcome.
 
 ## License
 
