@@ -8,6 +8,7 @@ export {
 } from "./config";
 export type {
 	Adapter,
+	AdapterCompatibility,
 	Catalog,
 	CatalogMap,
 	Config,
@@ -20,7 +21,9 @@ export type {
 	Rule,
 	Rules,
 	Severity,
+	SourceAdapter,
 	SourceExtract,
+	SourceFileInput,
 	SourceLocale,
 	UserConfig,
 } from "./types";
@@ -39,6 +42,7 @@ export {
 	RulesSchema,
 	SeveritySchema,
 	SourceExtractSchema,
+	SourceFileInputSchema,
 	sourceLocaleSchema,
 	UserConfigSchema,
 } from "./types";

@@ -1,0 +1,1 @@
+export { formatjsAdapter } from "./formatjsAdapter";

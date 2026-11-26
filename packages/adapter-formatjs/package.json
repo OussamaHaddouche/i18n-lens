@@ -1,0 +1,33 @@
+{
+	"name": "@i18n-lens/adapter-formatjs",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"test": "vitest",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@i18n-lens/core": "workspace:*",
+		"@i18n-lens/parser": "workspace:*"
+	},
+	"peerDependencies": {
+		"@formatjs/intl": ">=6 <9",
+		"react-intl": ">=6 <9"
+	},
+	"peerDependenciesMeta": {
+		"@formatjs/intl": {
+			"optional": true
+		},
+		"react-intl": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@types/node": "^24.10.1",
+		"vitest": "^5.1.1"
+	}
+}

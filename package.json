@@ -6,7 +6,9 @@
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
 		"typecheck": "pnpm -r typecheck",
-		"test:core": "pnpm --filter @i18n-lens/core test"
+		"test:core": "pnpm --filter @i18n-lens/core test",
+		"test:parser": "pnpm --filter @i18n-lens/parser test",
+		"test:adapter-formatjs": "pnpm --filter @i18n-lens/adapter-formatjs test"
 	},
 	"keywords": [],
 	"author": "",

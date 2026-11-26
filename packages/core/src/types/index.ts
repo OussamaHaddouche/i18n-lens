@@ -25,6 +25,10 @@ export { RuleSchema, RulesSchema } from "./Rules.type";
 export type { Severity } from "./Severity.type";
 export { SeveritySchema } from "./Severity.type";
 export type {
+	AdapterCompatibility,
+	SourceAdapter,
+} from "./SourceAdapter.type";
+export type {
 	HardcodedString,
 	MessageRef,
 	SourceExtract,
@@ -34,3 +38,5 @@ export {
 	MessageRefSchema,
 	SourceExtractSchema,
 } from "./SourceExtract.type";
+export type { SourceFileInput } from "./SourceFileInput.type";
+export { SourceFileInputSchema } from "./SourceFileInput.type";

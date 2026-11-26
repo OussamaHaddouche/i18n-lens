@@ -1,0 +1,20 @@
+{
+	"name": "@i18n-lens/parser",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"test": "vitest",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@i18n-lens/core": "workspace:*",
+		"typescript": "~5.9.3"
+	},
+	"devDependencies": {
+		"vitest": "^5.1.1"
+	}
+}

@@ -16,13 +16,13 @@ Those usually show up in review or in production. i18n-lens is meant to catch th
 
 ## Features
 
-`@i18n-lens/core` can analyze catalogs and a source extract today. Extraction, CLI, and reporters are still planned.
+`@i18n-lens/core` analyzes catalogs and a source extract. `@i18n-lens/parser` + `@i18n-lens/adapter-formatjs` can build that extract today. CLI and reporters are still planned.
 
 ### Source analysis (React / TSX)
 
-- [ ] Hardcoded JSX text
+- [x] Hardcoded JSX text
 - [ ] Hardcoded strings in common UI attributes (`placeholder`, `title`, `aria-label`, …)
-- [ ] Message ids from FormatJS APIs (`FormattedMessage`, `useIntl`, `defineMessages`, …)
+- [x] Message ids from FormatJS APIs (`FormattedMessage`, `formatMessage`, `defineMessages`, `defineMessage`)
 
 ### Catalog analysis
 
@@ -46,7 +46,8 @@ Out of scope for now: coverage percentages, HTML reports, autofix, other i18n li
   Source files (TS/TSX)          Translation catalogs
            |                              |
            v                              v
-    Parser + FormatJS adapter      Catalog loader
+    Parser + source adapter         Catalog loader
+    (e.g. FormatJS)                       |
            |                              |
            +--------------+---------------+
                           |
@@ -62,29 +63,29 @@ Out of scope for now: coverage percentages, HTML reports, autofix, other i18n li
            Terminal                  JSON
 ```
 
-Core owns shared types, rules, and orchestration. Parsing and FormatJS-specific extraction live in separate packages so the engine stays small.
+Core owns shared types, the `SourceAdapter` contract, rules, and orchestration. Parsing is shared; each i18n library gets its own adapter package.
 
 ## Stack
 
-| Technology              | Purpose                  |
-| ----------------------- | ------------------------ |
-| TypeScript              | Implementation           |
-| TypeScript Compiler API | Source / AST analysis    |
-| FormatJS                | First (and only) adapter |
-| Node.js                 | Runtime                  |
-| pnpm                    | Monorepo                 |
-| Vitest                  | Tests                    |
-| Commander               | CLI                      |
-| Zod                     | Config validation        |
+| Technology              | Purpose                                                         |
+| ----------------------- | --------------------------------------------------------------- |
+| TypeScript              | Implementation                                                  |
+| TypeScript Compiler API | Source / AST analysis (`parser`)                                |
+| FormatJS                | First source adapter (`react-intl` / `@formatjs/intl` `>=6 <9`) |
+| Node.js                 | Runtime                                                         |
+| pnpm                    | Monorepo                                                        |
+| Vitest                  | Tests                                                           |
+| Commander               | CLI                                                             |
+| Zod                     | Config validation                                               |
 
 ## Package layout
 
 ```text
 i18n-lens/
 ├── packages/
-│   ├── core/                 # types, rules, catalog logic, analyzer
+│   ├── core/                 # types, SourceAdapter contract, rules, analyzer
 │   ├── parser/               # TypeScript/TSX parsing helpers
-│   ├── adapter-formatjs/     # FormatJS → core model
+│   ├── adapter-formatjs/     # FormatJS SourceAdapter
 │   ├── cli/                  # config + `analyze` command
 │   └── reporter/             # terminal + JSON
 ├── examples/
@@ -162,19 +163,25 @@ Finished with 2 error(s), 1 warning(s).
 | ------- | --------------------------------------------------------------------------------- | ------- |
 | 0.1     | Monorepo, shared types, Zod config, defaults merged with user config              | Done    |
 | 0.1     | Core analyzer: catalog missing / unused / missing-source-key + hardcoded findings | Done    |
-| 0.1     | FormatJS message-id extraction + basic hardcoded JSX text                         | Planned |
+| 0.1     | Parser + FormatJS SourceAdapter (message ids + basic hardcoded JSX text)          | Done    |
 | 0.1     | Terminal reporter + exit codes                                                    | Planned |
 | 0.2     | JSON reporter, richer hardcoded-attribute checks                                  | Planned |
 | 0.3     | CI examples, tighter DX (better errors, config docs)                              | Planned |
 
 Further adapters, HTML reports, and autofix are backlog only after 0.1 is useful on a real app.
 
+## Adapter compatibility
+
+Each source adapter declares which library versions it supports (`SourceAdapter.compatibility`) and mirrors that as optional peerDependencies.
+
+- **`@i18n-lens/adapter-formatjs`** supports `react-intl` and `@formatjs/intl` **`>=6 <9`**. Extraction is AST-based; it does not link against the user’s FormatJS build. If a future FormatJS major changes message-id APIs, we narrow or widen that range and bump the adapter.
+
 ## Design notes
 
-1. **React + FormatJS first** — One stack until the core loop works end to end.
+1. **Adapters are pluggable** — FormatJS is first; core only depends on `SourceAdapter` / `SourceExtract`.
 2. **Findings carry rule id + resolved severity** — Reporters should not need to re-read config.
-3. **Config is flat** — Locales, paths, adapter, and rules at the top level.
-4. **Keep packages thin** — Core stays free of TS compiler and FormatJS details.
+3. **Config is flat** — Locales, paths, adapter id, and rules at the top level.
+4. **Keep packages thin** — Core stays free of TS compiler and library-specific details.
 
 ## Contributing
 
