@@ -16,7 +16,7 @@ Those usually show up in review or in production. i18n-lens is meant to catch th
 
 ## Features
 
-Nothing here ships yet. This is the near-term target for a first usable release:
+`@i18n-lens/core` can analyze catalogs and a source extract today. Extraction, CLI, and reporters are still planned.
 
 ### Source analysis (React / TSX)
 
@@ -26,15 +26,16 @@ Nothing here ships yet. This is the near-term target for a first usable release:
 
 ### Catalog analysis
 
-- [ ] Missing keys across locales
-- [ ] Unused keys (in catalogs, never referenced from source)
-- [ ] Configurable source locale
+- [x] Missing keys across locales
+- [x] Unused keys (in source catalog, never referenced from source)
+- [x] Keys referenced in source but missing from the source locale
+- [x] Configurable source locale
 
 ### Reporting
 
 - [ ] Terminal output
 - [ ] JSON report
-- [ ] Rule severity in config (`warning` / `error`)
+- [x] Rule severity in config (`warning` / `error`)
 - [ ] Non-zero exit code when errors are found
 
 Out of scope for now: coverage percentages, HTML reports, autofix, other i18n libraries, visual/RTL checks.
@@ -143,13 +144,13 @@ SUMMARY
   unused-translation      5
 
 ISSUES
-  error  missing-translation  fr.json
+  error  missing-translation  ./src/locales/fr.json
          Missing key: checkout.confirm
 
   error  hardcoded-text  src/pages/Login.tsx:24
          Hardcoded text: "Forgot password?"
 
-  warning  unused-translation  ar.json
+  warning  unused-translation  ./src/locales/en.json
            Unused key: dashboard.old_title
 
 Finished with 2 error(s), 1 warning(s).
@@ -157,14 +158,14 @@ Finished with 2 error(s), 1 warning(s).
 
 ## Roadmap
 
-| Version | Scope                                                                | Status      |
-| ------- | -------------------------------------------------------------------- | ----------- |
-| 0.1     | Monorepo, shared types, Zod config, defaults merged with user config | In progress |
-| 0.1     | Catalog missing / unused keys                                        | Planned     |
-| 0.1     | FormatJS message-id extraction + basic hardcoded JSX text            | Planned     |
-| 0.1     | Terminal reporter + exit codes                                       | Planned     |
-| 0.2     | JSON reporter, richer hardcoded-attribute checks                     | Planned     |
-| 0.3     | CI examples, tighter DX (better errors, config docs)                 | Planned     |
+| Version | Scope                                                                             | Status  |
+| ------- | --------------------------------------------------------------------------------- | ------- |
+| 0.1     | Monorepo, shared types, Zod config, defaults merged with user config              | Done    |
+| 0.1     | Core analyzer: catalog missing / unused / missing-source-key + hardcoded findings | Done    |
+| 0.1     | FormatJS message-id extraction + basic hardcoded JSX text                         | Planned |
+| 0.1     | Terminal reporter + exit codes                                                    | Planned |
+| 0.2     | JSON reporter, richer hardcoded-attribute checks                                  | Planned |
+| 0.3     | CI examples, tighter DX (better errors, config docs)                              | Planned |
 
 Further adapters, HTML reports, and autofix are backlog only after 0.1 is useful on a real app.
 

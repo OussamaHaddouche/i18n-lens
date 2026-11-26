@@ -1,3 +1,5 @@
+export type { Catalog, CatalogMap } from "./Catalog.type";
+export { CatalogMapSchema, CatalogSchema } from "./Catalog.type";
 export type {
 	Adapter,
 	Config,
@@ -16,7 +18,19 @@ export {
 } from "./Config.type";
 export type { Finding } from "./Finding.type";
 export { FindingSchema } from "./Finding.type";
+export type { Location } from "./Location.type";
+export { LocationSchema } from "./Location.type";
 export type { Rule, Rules } from "./Rules.type";
 export { RuleSchema, RulesSchema } from "./Rules.type";
 export type { Severity } from "./Severity.type";
 export { SeveritySchema } from "./Severity.type";
+export type {
+	HardcodedString,
+	MessageRef,
+	SourceExtract,
+} from "./SourceExtract.type";
+export {
+	HardcodedStringSchema,
+	MessageRefSchema,
+	SourceExtractSchema,
+} from "./SourceExtract.type";
