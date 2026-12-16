@@ -179,10 +179,10 @@ Each source adapter declares which library versions it supports (`SourceAdapter.
 
 ## Design notes
 
-1. **Adapters are pluggable** — FormatJS is first; core only depends on `SourceAdapter` / `SourceExtract`.
-2. **Findings carry rule id + resolved severity** — Reporters should not need to re-read config.
-3. **Config is flat** — Locales, paths, adapter id, and rules at the top level.
-4. **Keep packages thin** — Core stays free of TS compiler and library-specific details.
+1. Adapters are pluggable. FormatJS is the first one, and core only depends on `SourceAdapter` / `SourceExtract`.
+2. Each finding carries its rule id and resolved severity, so reporters don't need to re-read the config.
+3. The config is flat: locales, paths, adapter id and rules are all at the top level.
+4. Packages stay thin. Core contains no TypeScript compiler or library-specific code.
 
 ## Contributing
 
