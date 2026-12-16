@@ -16,7 +16,7 @@ Those usually show up in review or in production. i18n-lens is meant to catch th
 
 ## Features
 
-`npx i18n-lens analyze` loads config, extracts FormatJS message ids / hardcoded JSX text, diffs catalogs, and prints a terminal report. JSON reporting is still planned.
+`i18n-lens analyze` loads config, extracts FormatJS message ids / hardcoded JSX text, diffs catalogs, and prints a terminal report. JSON reporting is still planned.
 
 ### Source analysis (React / TSX)
 
@@ -96,11 +96,20 @@ i18n-lens/
 
 ## Usage
 
-### Install
+### Try it
+
+i18n-lens is not published to npm yet. The `i18n-lens` package on npm is a different project, so don't install that one.
+
+For now, run it from this repo:
 
 ```bash
-npm install -D i18n-lens
+git clone https://github.com/OussamaHaddouche/i18n-lens.git
+cd i18n-lens
+pnpm install
+pnpm --filter example-react-formatjs analyze
 ```
+
+The example has translation problems on purpose, so the command reports them and exits with code 1.
 
 ### Config
 
@@ -123,36 +132,30 @@ export default defineConfig({
 });
 ```
 
-### Run
-
-```bash
-npx i18n-lens analyze
-```
-
 ### Example output
 
 ```text
 i18n-lens
 
 Source locale: en
-Locales: en, fr, ar
+Locales: en, fr
 
 SUMMARY
-  hardcoded-text         12
-  missing-translation     8
-  unused-translation      5
+  hardcoded-text       1
+  missing-translation  1
+  unused-translation   1
 
 ISSUES
-  error  missing-translation  ./src/locales/fr.json
-         Missing key: checkout.confirm
+  warning  hardcoded-text  src/App.tsx:5
+           Hardcoded text: "Forgot password?"
 
-  error  hardcoded-text  src/pages/Login.tsx:24
-         Hardcoded text: "Forgot password?"
+  error  missing-translation  ./locales/fr.json
+         Missing key: "dashboard.old_title"
 
-  warning  unused-translation  ./src/locales/en.json
-           Unused key: dashboard.old_title
+  warning  unused-translation  ./locales/en.json
+           Unused key: "dashboard.old_title"
 
-Finished with 2 error(s), 1 warning(s).
+Finished with 1 error(s), 2 warning(s).
 ```
 
 ## Roadmap
