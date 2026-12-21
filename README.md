@@ -87,7 +87,7 @@ i18n-lens/
 │   ├── parser/               # TypeScript/TSX parsing helpers
 │   ├── adapter-formatjs/     # FormatJS SourceAdapter
 │   ├── cli/                  # config + `analyze` command
-│   └── reporter/             # terminal + JSON
+│   └── reporter/             # terminal (JSON planned)
 ├── examples/
 │   └── react-formatjs/
 ├── package.json
